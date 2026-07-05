@@ -1,0 +1,104 @@
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes floatBlob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-20px, 20px) scale(1.05); }
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(46px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes tiltFloatL {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(-5deg) translateY(-14px); }
+}
+@keyframes tiltFloatR {
+  0%, 100% { transform: rotate(4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-18px); }
+}
+@keyframes bounceCue {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+input::placeholder { color: #9c9184; }
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(0.4) sepia(1) saturate(3) hue-rotate(-10deg);
+  cursor: pointer;
+}
+
+/* Scroll-driven entrance animations (progressive enhancement in supporting browsers) */
+@supports (animation-timeline: view()) {
+  .rise-in {
+    animation: riseIn 1s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  .rise-in-card {
+    animation: riseIn 1s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  .rise-in-card.delay-1 { animation-delay: 0.1s; }
+  .rise-in-card.delay-2 { animation-delay: 0.2s; }
+  .fade-scale {
+    animation: fadeScale 1s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+  .fade-scale.delay-1 { animation-delay: 0.1s; }
+  .fade-scale.delay-2 { animation-delay: 0.2s; }
+  .fade-scale-cta {
+    animation: fadeScale 1s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+/* Hover states */
+.cta-btn {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.cta-btn:hover {
+  background: #f2a15c !important;
+  transform: translateY(-2px);
+}
+.submit-btn {
+  transition: background 0.2s ease;
+}
+.submit-btn:hover {
+  background: #194b41 !important;
+}
+.new-search-btn {
+  transition: background 0.2s ease;
+}
+.new-search-btn:hover {
+  background: #fbf6ec !important;
+}
+.text-input {
+  transition: border-color 0.2s ease;
+}
+.text-input:focus {
+  border-color: #e8934a !important;
+}
