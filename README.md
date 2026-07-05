@@ -6,9 +6,6 @@ you search for a trip, a Gemini agent reasons about the request and calls local
 tools to gather **real** weather, flight, and hotel information before writing a
 short summary and populating the results screen.
 
-Modeled on the minimal [`reAct`](../reAct) sample (Gemini chat loop +
-`tools.js`), extended with travel-specific tools and a React UI.
-
 ## How the agent works
 
 `src/agent/agent.js` starts a Gemini chat session with the tool declarations
